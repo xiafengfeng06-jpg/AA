@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>素食養生社群｜讓晚年更健康更快樂 - 台灣最大中老年素食交流</title>
+  <meta name="description" content="加入台灣最大的中老年素食養生社群，學習簡單家常素食食譜、健康小撇步，遠離三高、延緩老化，讓晚年更健康快樂！">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #f5f0e8;
+      --fg: #3a3530;
+      --card: #faf8f4;
+      --primary: #3d7a4a;
+      --primary-fg: #f5f0e8;
+      --muted: #8a7e6e;
+      --accent-bg: #e4f0e6;
+      --accent-fg: #2d5e36;
+      --border: #d9cebd;
+      --warm: #c07830;
+      --warm-fg: #f5f0e8;
+      --leaf: #4a9e5a;
+      --earth: #4a3d30;
+      --cream: #f3eddf;
+      --gold: #d4952a;
+    }
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+    h1, h2, h3, h4 { font-family: 'Noto Serif TC', serif; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--earth);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(74,61,48,0.85), rgba(61,122,74,0.6));
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 80px 20px;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--leaf);
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      color: var(--primary-fg);
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(245,240,232,0.9);
+      margin-bottom: 40px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      padding: 16px 40px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .btn-primary:hover { background: var(--leaf); transform: scale(1.03); }
+    .hero-sub { margin-top: 16px; color: rgba(245,240,232,0.6); font-size: 0.9rem; }
+    /* ===== BENEFITS ===== */
+    .benefits { padding: 80px 0; background: var(--cream); }
+    .section-header { text-align: center; margin-bottom: 50px; }
+    .section-header h2 { font-size: 2rem; color: var(--fg); margin-bottom: 12px; }
+    .section-header p { font-size: 1.1rem; color: var(--muted); }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+    .benefit-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 32px;
+      border: 1px solid var(--border);
+      text-align: center;
+      transition: box-shadow 0.3s;
+    }
+    .benefit-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .benefit-icon {
+      width: 56px; height: 56px;
+      background: var(--accent-bg);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 1.6rem;
+    }
+    .benefit-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+    .benefit-card p { color: var(--muted); font-size: 1rem; }
+    /* ===== TESTIMONIALS ===== */
+    .testimonials { padding: 80px 0; background: var(--bg); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .testimonial-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 32px;
+      border: 1px solid var(--border);
+    }
+    .testimonial-quote { font-size: 1.5rem; color: rgba(74,158,90,0.3); margin-bottom: 12px; }
+    .testimonial-card p.quote {
+      font-size: 1.05rem;
+      color: var(--fg);
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+    .testimonial-info { border-top: 1px solid var(--border); padding-top: 16px; }
+    .testimonial-info .name { font-family: 'Noto Serif TC', serif; font-weight: 700; }
+    .testimonial-info .detail { color: var(--muted); font-size: 0.9rem; }
+    /* ===== COMMUNITY ===== */
+    .community { padding: 80px 0; background: var(--accent-bg); }
+    .community-features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .feature-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 16px;
+    }
+    .feature-icon {
+      width: 64px; height: 64px;
+      background: var(--card);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .feature-item p { font-size: 0.95rem; font-weight: 500; text-align: center; }
+    /* ===== CTA ===== */
+    .cta {
+      padding: 80px 0;
+      background: var(--primary);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-content { position: relative; z-index: 1; text-align: center; max-width: 600px; margin: 0 auto; }
+    .cta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245,240,232,0.2);
+      border-radius: 50px;
+      padding: 8px 20px;
+      color: var(--primary-fg);
+      font-weight: 500;
+      margin-bottom: 28px;
+    }
+    .cta h2 { font-size: 2rem; color: var(--primary-fg); margin-bottom: 16px; }
+    .cta p { color: rgba(245,240,232,0.8); font-size: 1.1rem; margin-bottom: 32px; }
+    .btn-warm {
+      display: inline-block;
+      background: var(--warm);
+      color: var(--warm-fg);
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .btn-warm:hover { background: var(--gold); transform: scale(1.03); }
+    .cta .privacy { margin-top: 16px; color: rgba(245,240,232,0.5); font-size: 0.85rem; }
+    .cta-success {
+      display: none;
+      background: rgba(245,240,232,0.2);
+      border-radius: 12px;
+      padding: 32px;
+    }
+    .cta-success.show { display: block; }
+    .cta-success p { color: var(--primary-fg); font-weight: 700; font-size: 1.2rem; margin-bottom: 8px; }
+    .cta-success .sub { font-weight: 400; font-size: 1rem; color: rgba(245,240,232,0.8); }
+    /* ===== FOOTER ===== */
+    .footer {
+      padding: 48px 0;
+      background: var(--earth);
+      text-align: center;
+      color: rgba(245,240,232,0.7);
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .footer-brand span {
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 700;
+      color: var(--primary-fg);
+      font-size: 1.1rem;
+    }
+    .footer-brand .leaf-icon { color: var(--leaf); font-size: 1.2rem; }
+    .footer p { font-size: 0.9rem; margin-bottom: 16px; }
+    .footer-links { margin-bottom: 16px; }
+    .footer-links a {
+      color: rgba(245,240,232,0.7);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--primary-fg); }
+    .footer-links .sep { color: rgba(245,240,232,0.3); margin: 0 12px; }
+    .footer .copy { font-size: 0.8rem; color: rgba(245,240,232,0.4); }
+    /* ===== FLOATING CIRCLES ===== */
+    .float-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(245,240,232,0.1);
+      animation: floatAnim 6s ease-in-out infinite;
+    }
+    @keyframes floatAnim {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 1.8rem; }
+      .section-header h2 { font-size: 1.6rem; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .community-features { grid-template-columns: repeat(2, 1fr); }
+      .cta h2 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🌿 台灣素食養生社群</div>
+      <h1>素食，讓晚年更健康、更快樂！</h1>
+      <p>簡單改變飲食，遠離三高、延緩老化、為家人帶來安心。加入我們的社群，一起享受健康素食生活。</p>
+      <a href="#cta" class="btn-primary">🌿 立即加入素食社群</a>
+      <div class="hero-sub">🌿 已有超過 5,000 位台灣朋友加入</div>
+    </div>
+  </section>
+  <!-- BENEFITS -->
+  <section class="benefits">
+    <div class="container">
+      <div class="section-header">
+        <h2>素食帶來的四大好處</h2>
+        <p>科學研究證實，素食飲食對中老年人的健康有顯著幫助</p>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">❤️</div>
+          <h3>改善三高問題</h3>
+          <p>素食飲食能有效幫助控制血壓、血糖與膽固醇，降低心血管疾病風險，讓您安心享受每一天。</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">☀️</div>
+          <h3>增加體力與好眠</h3>
+          <p>豐富的植物營養素幫助改善睡眠品質、促進腸道健康，讓您每天精神飽滿、活力充沛。</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🦴</div>
+          <h3>減輕關節負擔</h3>
+          <p>植物性飲食有助於減少身體發炎反應，減輕關節疼痛，預防各類慢性疾病的發生。</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🌲</div>
+          <h3>環保養生兩相宜</h3>
+          <p>素食不僅符合台灣傳統養生觀念，更是愛護地球的慈悲選擇，為後代留下更美好的環境。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <h2>聽聽他們怎麼說</h2>
+        <p>來自台灣各地朋友的真實分享</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-quote">❝</div>
+          <p class="quote">「吃素三年了，血壓穩定了、體力也變好，孫子都說阿公看起來年輕了十歲！」</p>
+          <div class="testimonial-info">
+            <p class="name">陳阿伯</p>
+            <p class="detail">70歲・台北</p>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-quote">❝</div>
+          <p class="quote">「原本膝蓋常常痛，開始吃素之後關節輕鬆很多，現在每天早上都去公園散步！」</p>
+          <div class="testimonial-info">
+            <p class="name">林阿姨</p>
+            <p class="detail">65歲・台中</p>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-quote">❝</div>
+          <p class="quote">「我跟老伴一起吃素，睡眠品質改善好多，身體輕盈，心情也跟著好起來了。」</p>
+          <div class="testimonial-info">
+            <p class="name">張大姐</p>
+            <p class="detail">58歲・高雄</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- COMMUNITY -->
+  <section class="community">
+    <div class="container">
+      <div class="section-header">
+        <h2>加入台灣最溫暖的素食社群</h2>
+        <p>我們是台灣最大的中老年素食交流社群，已有超過 <strong>5,000 位</strong> 朋友加入，一起學習健康素食、分享生活點滴。</p>
+      </div>
+      <div class="community-features">
+        <div class="feature-item">
+          <div class="feature-icon">👨‍🍳</div>
+          <p>每天分享簡單家常素食食譜</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📖</div>
+          <p>健康養生小撇步</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🩺</div>
+          <p>醫師養生講座</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">👥</div>
+          <p>溫暖互助的社群交流</p>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <a href="#cta" class="btn-primary">👥 立即加入</a>
+      </div>
+    </div>
+  </section>
+  <!-- CTA -->
+  <section class="cta" id="cta">
+    <div class="float-circle" style="width:128px;height:128px;top:40px;left:40px;"></div>
+    <div class="float-circle" style="width:96px;height:96px;bottom:40px;right:80px;animation-delay:1s;"></div>
+    <div class="cta-content">
+      <div class="cta-badge">🎁 限量贈送</div>
+      <h2>領取「7天素食入門指南」</h2>
+      <p>包含 7 天完整素食食譜、採買清單、營養建議，讓您輕鬆踏出素食第一步！</p>
+      <div id="cta-form">
+        <button class="btn-warm" onclick="document.getElementById('cta-form').style.display='none';document.getElementById('cta-done').classList.add('show');">立即索取素食健康指南</button>
+      </div>
+      <div id="cta-done" class="cta-success">
+        <p>🎉 感謝您！我們會透過 LINE 傳送指南給您</p>
+        <p class="sub">請留意您的 LINE 訊息通知</p>
+      </div>
+      <div class="privacy">🔒 我們重視您的隱私，絕不會將您的資料分享給第三方</div>
+    </div>
+  </section>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">
+        <span class="leaf-icon">🌿</span>
+        <span>台灣素食養生社群</span>
+      </div>
+      <p>陪伴您與家人，一起走向健康、快樂的素食生活</p>
+      <div class="footer-links">
+        <a href="#cta">加入社群</a>
+        <span class="sep">|</span>
+        <a href="#">隱私權政策</a>
+        <span class="sep">|</span>
+        <a href="mailto:contact@example.com">聯絡我們</a>
+      </div>
+      <p class="copy">© 2026 台灣素食養生社群。保留所有權利。</p>
+    </div>
+  </footer>
+</body>
+</html>
+v
